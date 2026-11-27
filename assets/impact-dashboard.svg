@@ -1,0 +1,321 @@
+<svg width="1200" height="196" viewBox="0 0 1200 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <linearGradient id="cardBg" x1="0" y1="0" x2="282" y2="172" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="60%" stop-color="#090F1E" />
+      <stop offset="100%" stop-color="#050811" />
+    </linearGradient>
+
+    
+    <radialGradient id="glowBlue" cx="15%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#00A8E8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#00A8E8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowGold" cx="15%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowOrange" cx="15%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="15%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="sparkArea" x1="0" y1="126" x2="0" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00A8E8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#00A8E8" stop-opacity="0" />
+    </linearGradient>
+
+    
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <pattern id="microGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.38" />
+    </pattern>
+
+    
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="282" height="172" rx="16" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      fill: #94A3B8;
+    }
+    .metric {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .metric-unit {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .sub {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      fill: #CBD5E1;
+    }
+    .micro {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      fill: #64748B;
+      letter-spacing: 0.6px;
+    }
+
+    /* Live Ripple Animation */
+    .ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ripplePulse 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+    .d1 { animation-delay: 0s; }
+    .d2 { animation-delay: 0.6s; }
+    .d3 { animation-delay: 1.2s; }
+    .d4 { animation-delay: 1.8s; }
+
+    /* Sweeping Glass Sheen */
+    .sheen-1 { animation: sweep 7s ease-in-out 0s infinite; }
+    .sheen-2 { animation: sweep 7s ease-in-out 1.4s infinite; }
+    .sheen-3 { animation: sweep 7s ease-in-out 2.8s infinite; }
+    .sheen-4 { animation: sweep 7s ease-in-out 4.2s infinite; }
+
+    /* Sparkline Draw Loop */
+    .spark-line {
+      stroke-dasharray: 290;
+      stroke-dashoffset: 290;
+      animation: drawSpark 4.5s ease-in-out infinite;
+    }
+
+    /* ECG Pulse Loop */
+    .ecg-trace {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: drawEcg 3.6s linear infinite;
+    }
+
+    /* Animated Gauge Bars */
+    .bar-grow-1 {
+      stroke-dasharray: 185;
+      stroke-dashoffset: 185;
+      animation: fillBar 4s ease-in-out infinite;
+    }
+    .bar-grow-2 {
+      stroke-dasharray: 215;
+      stroke-dashoffset: 215;
+      animation: fillBar2 4s ease-in-out 0.35s infinite;
+    }
+
+    /* Review Segment Pulse */
+    .seg-glow {
+      animation: segPulse 3s ease-in-out infinite;
+    }
+    .seg-glow-2 {
+      animation: segPulse 3s ease-in-out 0.6s infinite;
+    }
+    .seg-glow-3 {
+      animation: segPulse 3s ease-in-out 1.2s infinite;
+    }
+
+    /* Top Accent Bar Breathing */
+    .top-bar {
+      animation: barBreath 3.5s ease-in-out infinite;
+    }
+
+    @keyframes ripplePulse {
+      0% { transform: scale(1); opacity: 0.85; }
+      75% { transform: scale(2.8); opacity: 0; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+
+    @keyframes sweep {
+      0%, 62% { transform: translateX(-140px) skewX(-22deg); opacity: 0; }
+      70% { opacity: 1; }
+      92% { transform: translateX(390px) skewX(-22deg); opacity: 1; }
+      100% { transform: translateX(390px) skewX(-22deg); opacity: 0; }
+    }
+
+    @keyframes drawSpark {
+      0% { stroke-dashoffset: 290; opacity: 0.4; }
+      45% { stroke-dashoffset: 0; opacity: 1; }
+      80% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -290; opacity: 0.2; }
+    }
+
+    @keyframes drawEcg {
+      0% { stroke-dashoffset: 320; opacity: 0.3; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { stroke-dashoffset: -320; opacity: 0.2; }
+    }
+
+    @keyframes fillBar {
+      0% { stroke-dashoffset: 185; }
+      35%, 85% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 185; }
+    }
+
+    @keyframes fillBar2 {
+      0% { stroke-dashoffset: 215; }
+      35%, 85% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 215; }
+    }
+
+    @keyframes segPulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes barBreath {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  
+  <g transform="translate(12, 12)">
+    <g clip-path="url(#cardClip)">
+      <rect width="282" height="172" rx="16" fill="url(#cardBg)" />
+      <rect width="282" height="172" rx="16" fill="url(#microGrid)" />
+      <rect width="282" height="172" rx="16" fill="url(#glowBlue)" />
+      <rect x="0" y="0" width="282" height="3.5" fill="#00A8E8" class="top-bar" />
+      <rect x="0" y="0" width="90" height="172" fill="url(#sheenGrad)" class="sheen-1" />
+    </g>
+    <rect x="0.75" y="0.75" width="280.5" height="170.5" rx="15.25" stroke="#1E293B" stroke-width="1.5" />
+
+    
+    <text x="20" y="30" class="label">SCIENTIFIC CITATIONS</text>
+    <circle cx="258" cy="26" r="3.5" fill="#38BDF8" class="ripple d1" />
+    <circle cx="258" cy="26" r="3.2" fill="#38BDF8" filter="url(#neonGlow)" />
+
+    
+    <text x="20" y="74" fill="#F8FAFC" class="metric">1,080<tspan fill="#38BDF8" class="metric-unit">+</tspan></text>
+    <text x="20" y="96" class="sub">Top Cited CS Scientist · AD Index</text>
+
+    
+    <path d="M 20 156 L 52 153 L 84 148 L 116 144 L 148 136 L 180 132 L 212 123 L 244 117 L 262 112 L 262 158 L 20 158 Z" fill="url(#sparkArea)" />
+    <path d="M 20 156 L 52 153 L 84 148 L 116 144 L 148 136 L 180 132 L 212 123 L 244 117 L 262 112" stroke="#1E3A5F" stroke-width="1.5" fill="none" />
+    <path d="M 20 156 L 52 153 L 84 148 L 116 144 L 148 136 L 180 132 L 212 123 L 244 117 L 262 112" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#neonGlow)" class="spark-line" />
+    <text x="20" y="164" class="micro">GOOGLE SCHOLAR GROWTH</text>
+    <text x="262" y="164" text-anchor="end" class="micro" fill="#38BDF8">LIVE</text>
+  </g>
+
+  
+  <g transform="translate(310, 12)">
+    <g clip-path="url(#cardClip)">
+      <rect width="282" height="172" rx="16" fill="url(#cardBg)" />
+      <rect width="282" height="172" rx="16" fill="url(#microGrid)" />
+      <rect width="282" height="172" rx="16" fill="url(#glowGold)" />
+      <rect x="0" y="0" width="282" height="3.5" fill="#F59E0B" class="top-bar" />
+      <rect x="0" y="0" width="90" height="172" fill="url(#sheenGrad)" class="sheen-2" />
+    </g>
+    <rect x="0.75" y="0.75" width="280.5" height="170.5" rx="15.25" stroke="#1E293B" stroke-width="1.5" />
+
+    
+    <text x="20" y="30" class="label">RESEARCH IMPACT</text>
+    <circle cx="258" cy="26" r="3.5" fill="#FBBF24" class="ripple d2" />
+    <circle cx="258" cy="26" r="3.2" fill="#FBBF24" filter="url(#neonGlow)" />
+
+    
+    <text x="20" y="74" fill="#F8FAFC" class="metric">h-18 <tspan fill="#FBBF24" class="metric-unit">/ i10-22</tspan></text>
+    <text x="20" y="96" class="sub">30+ ISI, Scopus &amp; IEEE Papers</text>
+
+    
+    <text x="20" y="122" class="micro">H-INDEX</text>
+    <text x="262" y="122" text-anchor="end" class="micro" fill="#FBBF24">18 (5Y RATIO: 1.00)</text>
+    <line x1="20" y1="130" x2="262" y2="130" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+    <line x1="20" y1="130" x2="205" y2="130" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" filter="url(#neonGlow)" class="bar-grow-1" />
+
+    <text x="20" y="149" class="micro">i10-INDEX</text>
+    <text x="262" y="149" text-anchor="end" class="micro" fill="#FBBF24">22 PUBLICATIONS</text>
+    <line x1="20" y1="157" x2="262" y2="157" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+    <line x1="20" y1="157" x2="235" y2="157" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" filter="url(#neonGlow)" class="bar-grow-2" />
+  </g>
+
+  
+  <g transform="translate(608, 12)">
+    <g clip-path="url(#cardClip)">
+      <rect width="282" height="172" rx="16" fill="url(#cardBg)" />
+      <rect width="282" height="172" rx="16" fill="url(#microGrid)" />
+      <rect width="282" height="172" rx="16" fill="url(#glowOrange)" />
+      <rect x="0" y="0" width="282" height="3.5" fill="#EA580C" class="top-bar" />
+      <rect x="0" y="0" width="90" height="172" fill="url(#sheenGrad)" class="sheen-3" />
+    </g>
+    <rect x="0.75" y="0.75" width="280.5" height="170.5" rx="15.25" stroke="#1E293B" stroke-width="1.5" />
+
+    
+    <text x="20" y="30" class="label">MANUSCRIPTS REVIEWED</text>
+    <circle cx="258" cy="26" r="3.5" fill="#FB923C" class="ripple d3" />
+    <circle cx="258" cy="26" r="3.2" fill="#FB923C" filter="url(#neonGlow)" />
+
+    
+    <text x="20" y="74" fill="#F8FAFC" class="metric">230<tspan fill="#FB923C" class="metric-unit">+</tspan></text>
+    <text x="20" y="96" class="sub">Elsevier · Springer · IEEE Reviewer</text>
+
+    
+    <text x="20" y="124" class="micro">PEER REVIEW DISTRIBUTION</text>
+    <rect x="20" y="132" width="92" height="9" rx="4.5" fill="#EA580C" class="seg-glow" filter="url(#neonGlow)" />
+    <rect x="116" y="132" width="120" height="9" rx="4.5" fill="#FB923C" class="seg-glow-2" filter="url(#neonGlow)" />
+    <rect x="240" y="132" width="22" height="9" rx="4.5" fill="#FDE047" class="seg-glow-3" />
+
+    <text x="20" y="159" class="micro" fill="#FB923C">ISI: 90</text>
+    <text x="141" y="159" text-anchor="middle" class="micro" fill="#FDBA74">SCOPUS: 120</text>
+    <text x="262" y="159" text-anchor="end" class="micro" fill="#FDE047">CONF: 22</text>
+  </g>
+
+  
+  <g transform="translate(906, 12)">
+    <g clip-path="url(#cardClip)">
+      <rect width="282" height="172" rx="16" fill="url(#cardBg)" />
+      <rect width="282" height="172" rx="16" fill="url(#microGrid)" />
+      <rect width="282" height="172" rx="16" fill="url(#glowGreen)" />
+      <rect x="0" y="0" width="282" height="3.5" fill="#10B981" class="top-bar" />
+      <rect x="0" y="0" width="90" height="172" fill="url(#sheenGrad)" class="sheen-4" />
+    </g>
+    <rect x="0.75" y="0.75" width="280.5" height="170.5" rx="15.25" stroke="#1E293B" stroke-width="1.5" />
+
+    
+    <text x="20" y="30" class="label">SENIOR MEDICAL AI</text>
+    <circle cx="258" cy="26" r="3.5" fill="#34D399" class="ripple d4" />
+    <circle cx="258" cy="26" r="3.2" fill="#34D399" filter="url(#neonGlow)" />
+
+    
+    <text x="20" y="74" fill="#F8FAFC" class="metric">5+<tspan fill="#34D399" class="metric-unit"> YRS</tspan></text>
+    <text x="20" y="96" class="sub">USA · Canada · Clinical Systems</text>
+
+    
+    <path d="M 20 142 L 62 142 L 70 134 L 78 142 L 88 142 L 94 148 L 103 118 L 112 155 L 120 142 L 138 142 L 146 132 L 156 142 L 194 142 L 202 134 L 210 142 L 218 142 L 224 148 L 233 118 L 242 155 L 250 142 L 262 142" stroke="#134E4A" stroke-width="1.5" fill="none" opacity="0.65" />
+    <path d="M 20 142 L 62 142 L 70 134 L 78 142 L 88 142 L 94 148 L 103 118 L 112 155 L 120 142 L 138 142 L 146 132 L 156 142 L 194 142 L 202 134 L 210 142 L 218 142 L 224 148 L 233 118 L 242 155 L 250 142 L 262 142" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#neonGlow)" class="ecg-trace" />
+
+    <text x="20" y="164" class="micro">CLINICAL PRODUCTION TELEMETRY</text>
+    <text x="262" y="164" text-anchor="end" class="micro" fill="#34D399">ACTIVE</text>
+  </g>
+</svg>
