@@ -1,0 +1,232 @@
+<svg width="1200" height="236" viewBox="0 0 1200 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hubBg" x1="0" y1="0" x2="1200" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050914" />
+      <stop offset="50%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#050914" />
+    </linearGradient>
+
+    <linearGradient id="topAccent" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00A8E8" />
+      <stop offset="33%" stop-color="#F59E0B" />
+      <stop offset="66%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <radialGradient id="centerGlow" cx="50%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#00A8E8" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#1E3A8A" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#050914" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="pillBg" x1="0" y1="0" x2="0" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111C33" />
+      <stop offset="100%" stop-color="#080E1D" />
+    </linearGradient>
+
+    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.38" />
+    </pattern>
+  </defs>
+
+  <style>
+    .region {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      fill: #E2E8F0;
+    }
+    .region-sub {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9.5px;
+      fill: #94A3B8;
+    }
+    .hub-title {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      fill: #F8FAFC;
+    }
+    .hub-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      fill: #38BDF8;
+    }
+    .card-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+    .card-title {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #F8FAFC;
+    }
+    .card-desc {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      fill: #94A3B8;
+    }
+
+    .arc-flow-in {
+      stroke-dasharray: 8 10;
+      animation: flowIn 2.2s linear infinite;
+    }
+    .arc-flow-out {
+      stroke-dasharray: 8 10;
+      animation: flowOut 2.2s linear infinite;
+    }
+    .radar-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radar 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+    .radar-ring-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radar 3s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s infinite;
+    }
+    .node-pulse {
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    .node-pulse-2 {
+      animation: pulse 2.8s ease-in-out 0.9s infinite;
+    }
+
+    @keyframes flowIn {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flowOut {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 36; }
+    }
+    @keyframes radar {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  
+  <rect width="1200" height="236" rx="16" fill="url(#hubBg)" />
+  <rect width="1200" height="236" rx="16" fill="url(#grid)" />
+  <rect width="1200" height="236" rx="16" fill="url(#centerGlow)" />
+  <rect x="0" y="0" width="1200" height="3.5" rx="2" fill="url(#topAccent)" />
+  <rect x="0.75" y="0.75" width="1198.5" height="234.5" rx="15.25" stroke="#1E293B" stroke-width="1.5" />
+
+  
+  <g stroke="#1E3A5F" stroke-width="1.4" fill="none" opacity="0.65">
+    <path d="M 105 84 Q 340 12 600 72" />
+    <path d="M 255 48 Q 425 26 600 72" />
+    <path d="M 410 86 Q 505 50 600 72" />
+    <path d="M 600 72 Q 695 50 790 86" />
+    <path d="M 600 72 Q 775 26 945 48" />
+    <path d="M 600 72 Q 860 12 1095 84" />
+  </g>
+
+  
+  <g fill="none" stroke-width="2" stroke-linecap="round" filter="url(#glow)">
+    <path d="M 105 84 Q 340 12 600 72" stroke="#00A8E8" class="arc-flow-in" />
+    <path d="M 255 48 Q 425 26 600 72" stroke="#38BDF8" class="arc-flow-in" />
+    <path d="M 410 86 Q 505 50 600 72" stroke="#F59E0B" class="arc-flow-in" />
+    <path d="M 600 72 Q 695 50 790 86" stroke="#EA580C" class="arc-flow-out" />
+    <path d="M 600 72 Q 775 26 945 48" stroke="#10B981" class="arc-flow-out" />
+    <path d="M 600 72 Q 860 12 1095 84" stroke="#34D399" class="arc-flow-out" />
+  </g>
+
+  
+  
+  <circle cx="105" cy="84" r="5.5" fill="#00A8E8" filter="url(#glow)" class="node-pulse" />
+  <text x="105" y="106" text-anchor="middle" class="region">USA</text>
+  <text x="105" y="120" text-anchor="middle" class="region-sub">Colorado · Michigan</text>
+
+  
+  <circle cx="255" cy="48" r="5" fill="#38BDF8" filter="url(#glow)" class="node-pulse-2" />
+  <text x="255" y="28" text-anchor="middle" class="region">CANADA</text>
+  <text x="255" y="68" text-anchor="middle" class="region-sub">Toronto · Genomedicx</text>
+
+  
+  <circle cx="410" cy="86" r="5" fill="#F59E0B" filter="url(#glow)" class="node-pulse" />
+  <text x="410" y="106" text-anchor="middle" class="region">EUROPE</text>
+  <text x="410" y="120" text-anchor="middle" class="region-sub">Padova · Düzce</text>
+
+  
+  <circle cx="600" cy="72" r="19" stroke="#00A8E8" stroke-width="1.5" fill="none" class="radar-ring" />
+  <circle cx="600" cy="72" r="19" stroke="#10B981" stroke-width="1.2" fill="none" class="radar-ring-2" />
+  <circle cx="600" cy="72" r="21" fill="#0F172A" stroke="url(#topAccent)" stroke-width="2.5" filter="url(#glow)" />
+  <text x="600" y="76" text-anchor="middle" class="hub-title">AI</text>
+  <text x="600" y="114" text-anchor="middle" class="hub-sub">GLOBAL RESEARCH &amp; COLLABORATION NETWORK</text>
+
+  
+  <circle cx="790" cy="86" r="5" fill="#EA580C" filter="url(#glow)" class="node-pulse-2" />
+  <text x="790" y="106" text-anchor="middle" class="region">UAE</text>
+  <text x="790" y="120" text-anchor="middle" class="region-sub">MBZUAI · Abu Dhabi</text>
+
+  
+  <circle cx="945" cy="48" r="5" fill="#10B981" filter="url(#glow)" class="node-pulse" />
+  <text x="945" y="28" text-anchor="middle" class="region">JAPAN</text>
+  <text x="945" y="68" text-anchor="middle" class="region-sub">UEC · Tokyo</text>
+
+  
+  <circle cx="1095" cy="84" r="5.5" fill="#34D399" filter="url(#glow)" class="node-pulse-2" />
+  <text x="1095" y="106" text-anchor="middle" class="region">IRAN</text>
+  <text x="1095" y="120" text-anchor="middle" class="region-sub">Tehran · Clinical AI</text>
+
+  
+  <line x1="24" y1="138" x2="1176" y2="138" stroke="#1E293B" stroke-width="1" />
+
+  
+  
+  <g transform="translate(24, 152)">
+    <rect width="276" height="68" rx="12" fill="url(#pillBg)" stroke="#1E293B" stroke-width="1.2" />
+    <rect x="0" y="14" width="3.5" height="40" rx="1.75" fill="#00A8E8" />
+    <text x="16" y="22" fill="#38BDF8" class="card-kicker">01 · JOINT RESEARCH</text>
+    <text x="16" y="41" class="card-title">ISI / Scopus Co-Authorship</text>
+    <text x="16" y="57" class="card-desc">Medical Imaging · Transformers · ML</text>
+  </g>
+
+  
+  <g transform="translate(316, 152)">
+    <rect width="276" height="68" rx="12" fill="url(#pillBg)" stroke="#1E293B" stroke-width="1.2" />
+    <rect x="0" y="14" width="3.5" height="40" rx="1.75" fill="#F59E0B" />
+    <text x="16" y="22" fill="#FBBF24" class="card-kicker">02 · CLINICAL &amp; INDUSTRY</text>
+    <text x="16" y="41" class="card-title">Senior AI Consulting</text>
+    <text x="16" y="57" class="card-desc">Diagnostic Pipelines &amp; Deployment</text>
+  </g>
+
+  
+  <g transform="translate(608, 152)">
+    <rect width="276" height="68" rx="12" fill="url(#pillBg)" stroke="#1E293B" stroke-width="1.2" />
+    <rect x="0" y="14" width="3.5" height="40" rx="1.75" fill="#EA580C" />
+    <text x="16" y="22" fill="#FB923C" class="card-kicker">03 · OPEN-SOURCE LAB</text>
+    <text x="16" y="41" class="card-title">Datasets &amp; Frameworks</text>
+    <text x="16" y="57" class="card-desc">PyTorch · Biosignals · Metaheuristics</text>
+  </g>
+
+  
+  <g transform="translate(900, 152)">
+    <rect width="276" height="68" rx="12" fill="url(#pillBg)" stroke="#1E293B" stroke-width="1.2" />
+    <rect x="0" y="14" width="3.5" height="40" rx="1.75" fill="#10B981" />
+    <text x="16" y="22" fill="#34D399" class="card-kicker">04 · ACADEMIC SERVICE</text>
+    <text x="16" y="41" class="card-title">Peer Review &amp; Keynotes</text>
+    <text x="16" y="57" class="card-desc">Journals · Conferences · Mentoring</text>
+  </g>
+</svg>
