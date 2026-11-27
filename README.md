@@ -99,7 +99,29 @@ As the founder of **Peyvanta AI Lab** and **CHealth** (hybrid AI cancer diagnost
 </div>
 
 ---
+## 📦 Open-Source Python Packages (Peyvanta AI Lab)
 
+<div align="center">
+  <a href="https://github.com/Jafar-Abdollahi/peyvanta-metaopt">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Jafar-Abdollahi&repo=peyvanta-metaopt&theme=tokyonight&bg_color=0D1117&title_color=38BDF8&icon_color=10B981&border_color=1E293B" alt="peyvanta-metaopt" />
+  </a>
+  <br/>
+  <a href="https://github.com/Jafar-Abdollahi/peyvanta-metaopt/actions/workflows/ci.yml"><img src="https://github.com/Jafar-Abdollahi/peyvanta-metaopt/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/pip-peyvanta--metaopt-00A8E8?style=flat-square&logo=pypi&logoColor=white" alt="PyPI" />
+  <img src="https://img.shields.io/badge/scikit--learn-compatible-F7931E?style=flat-square&logo=scikit-learn&logoColor=white" alt="Scikit-Learn" />
+</div>
+
+<p align="center">
+  <b><code>peyvanta-metaopt</code></b> — Metaheuristic Feature Selection (<b>GA</b>, <b>Binary PSO</b>, <b>Binary WOA</b>) compatible with <code>scikit-learn</code> pipelines.
+</p>
+
+<pre lang="bash"><code># Install from PyPI (once published)
+pip install peyvanta-metaopt
+
+# Or install directly from GitHub
+pip install git+https://github.com/Jafar-Abdollahi/peyvanta-metaopt.git</code></pre>
+
+---
 ## 🚀 Flagship Open-Source Repositories
 
 <div align="center">
