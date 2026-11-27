@@ -1,33 +1,110 @@
-name: Generate Contribution Snake
+<svg width="1200" height="190" viewBox="0 0 1200 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050914" />
+      <stop offset="50%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#050914" />
+    </linearGradient>
+    <linearGradient id="peyvantaBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00A8E8" />
+      <stop offset="33%" stop-color="#F59E0B" />
+      <stop offset="66%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00A8E8" stop-opacity="0" />
+      <stop offset="20%" stop-color="#00A8E8" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="1" />
+      <stop offset="80%" stop-color="#10B981" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.45" />
+    </pattern>
+  </defs>
 
-on:
-  schedule:
-    - cron: "0 0 * * *"
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+  <style>
+    .ecg {
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      animation: drawPulse 4.5s linear infinite;
+    }
+    .node {
+      animation: blink 3s ease-in-out infinite;
+    }
+    .node2 {
+      animation: blink 3.6s ease-in-out 1.2s infinite;
+    }
+    .title {
+      font-family: 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+    .sub {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    @keyframes drawPulse {
+      0% { stroke-dashoffset: 1400; opacity: 0.2; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { stroke-dashoffset: -1400; opacity: 0.2; }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+  </style>
 
-jobs:
-  generate:
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  
+  <rect width="1200" height="190" rx="16" fill="url(#bg)" />
+  <rect width="1200" height="190" rx="16" fill="url(#grid)" />
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#peyvantaBar)" />
+  <rect x="0.75" y="0.75" width="1198.5" height="188.5" rx="15.25" stroke="#1E293B" stroke-width="1.5" />
 
-    steps:
-      - name: Generate github-contribution-grid-snake.svg
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+  
+  <g stroke="#00A8E8" stroke-opacity="0.28" stroke-width="1.2">
+    <line x1="65" y1="45" x2="145" y2="85" />
+    <line x1="65" y1="45" x2="120" y2="140" />
+    <line x1="145" y1="85" x2="225" y2="55" />
+    <line x1="145" y1="85" x2="210" y2="135" />
+    <line x1="120" y1="140" x2="210" y2="135" />
+  </g>
+  <circle cx="65" cy="45" r="4.5" fill="#00A8E8" class="node" filter="url(#glow)" />
+  <circle cx="145" cy="85" r="5.5" fill="#F59E0B" class="node2" filter="url(#glow)" />
+  <circle cx="120" cy="140" r="4" fill="#10B981" class="node" />
+  <circle cx="225" cy="55" r="4" fill="#EA580C" class="node2" />
+  <circle cx="210" cy="135" r="4.5" fill="#00A8E8" class="node" />
 
-      - name: Push to output branch
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  
+  <g stroke="#10B981" stroke-opacity="0.28" stroke-width="1.2">
+    <line x1="1135" y1="45" x2="1055" y2="85" />
+    <line x1="1135" y1="45" x2="1080" y2="140" />
+    <line x1="1055" y1="85" x2="975" y2="55" />
+    <line x1="1055" y1="85" x2="990" y2="135" />
+    <line x1="1080" y1="140" x2="990" y2="135" />
+  </g>
+  <circle cx="1135" cy="45" r="4.5" fill="#10B981" class="node2" filter="url(#glow)" />
+  <circle cx="1055" cy="85" r="5.5" fill="#EA580C" class="node" filter="url(#glow)" />
+  <circle cx="1080" cy="140" r="4" fill="#00A8E8" class="node2" />
+  <circle cx="975" cy="55" r="4" fill="#F59E0B" class="node" />
+  <circle cx="990" cy="135" r="4.5" fill="#10B981" class="node2" />
+
+  
+  <path d="M 0 148 L 280 148 L 300 148 L 312 135 L 324 148 L 340 148 L 350 156 L 364 106 L 378 168 L 390 148 L 415 148 L 430 132 L 448 148 L 720 148 L 740 148 L 752 135 L 764 148 L 780 148 L 790 156 L 804 106 L 818 168 L 830 148 L 855 148 L 870 132 L 888 148 L 1200 148" stroke="#1E3A5F" stroke-width="1.5" fill="none" opacity="0.5" />
+
+  
+  <path class="ecg" d="M 0 148 L 280 148 L 300 148 L 312 135 L 324 148 L 340 148 L 350 156 L 364 106 L 378 168 L 390 148 L 415 148 L 430 132 L 448 148 L 720 148 L 740 148 L 752 135 L 764 148 L 780 148 L 790 156 L 804 106 L 818 168 L 830 148 L 855 148 L 870 132 L 888 148 L 1200 148" stroke="url(#pulseGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow)" />
+
+  
+  <text x="600" y="68" text-anchor="middle" fill="#F8FAFC" font-size="34" class="title">PEYVANTA AI LAB</text>
+  <text x="600" y="102" text-anchor="middle" fill="#38BDF8" font-size="14" class="sub">MEDICAL AI  •  VISION TRANSFORMERS  •  BIOMEDICAL SIGNALS  •  SMART HEALTH</text>
+</svg>
